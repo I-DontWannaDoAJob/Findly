@@ -1,0 +1,694 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --pearl-white: #FAFCFF;
+    --frost-white: #F2F6FC;
+    --platinum-silver: #DCE5F2;
+    --metallic-silver: #AABBD1;
+    --chrome-grey: #8999AE;
+    --icy-lavender: #B9B5FF;
+    --electric-ice-blue: #83CFFF;
+    --steel-blue: #647DAB;
+    --midnight-blue: #293B59;
+    --deep-text: #172439;
+    --subtle-text: #475D7D;
+
+    /* Dynamic Appearance Studio Runtime Tokens (default: Liquid Chrome) */
+    --findly-bg: #FAFCFF;
+    --findly-bg-mesh:
+      radial-gradient(at 0% 0%, rgba(131, 207, 255, 0.26) 0px, transparent 45%),
+      radial-gradient(at 100% 0%, rgba(185, 181, 255, 0.3) 0px, transparent 40%),
+      radial-gradient(at 50% 30%, rgba(255, 255, 255, 0.95) 0px, transparent 65%),
+      radial-gradient(at 10% 70%, rgba(220, 229, 242, 0.65) 0px, transparent 50%),
+      radial-gradient(at 90% 85%, rgba(131, 207, 255, 0.22) 0px, transparent 55%);
+    --findly-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.93) 0%, rgba(242, 246, 252, 0.78) 45%, rgba(220, 229, 242, 0.64) 100%);
+    --findly-surface-elevated: linear-gradient(140deg, rgba(255, 255, 255, 0.97) 0%, rgba(242, 246, 252, 0.88) 50%, rgba(220, 229, 242, 0.8) 100%);
+    --findly-surface-solid: #FFFFFF;
+    --findly-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 246, 252, 0.88) 100%);
+    --findly-topbar-bg: linear-gradient(180deg, rgba(250, 252, 255, 0.95) 0%, rgba(242, 246, 252, 0.88) 100%);
+    --findly-border: rgba(255, 255, 255, 0.95);
+    --findly-border-strong: rgba(100, 125, 171, 0.32);
+    --findly-text: #172439;
+    --findly-text-muted: #475D7D;
+    --findly-primary: #293B59;
+    --findly-primary-readable: #293B59;
+    --findly-secondary: #647DAB;
+    --findly-secondary-readable: #647DAB;
+    --findly-accent: #83CFFF;
+    --findly-btn-bg: #293B59;
+    --findly-btn-bg-hover: #1E2E47;
+    --findly-btn-text: #FFFFFF;
+    --findly-chrome-gradient: linear-gradient(135deg, #293B59 0%, #475D7D 50%, #647DAB 100%);
+    --findly-chrome-text: #FFFFFF;
+    --findly-shadow-card: inset 0 1.5px 2px 0 rgba(255, 255, 255, 1), inset 0 -1.5px 2px 0 rgba(170, 187, 209, 0.3), 0 12px 34px -8px rgba(41, 59, 89, 0.08);
+    --findly-shadow-glow: 0 0 24px -2px rgba(131, 207, 255, 0.42);
+    --findly-card-radius: 1.5rem;
+    --findly-accent-soft: rgba(131, 207, 255, 0.16);
+    --findly-primary-soft: rgba(41, 59, 89, 0.12);
+  }
+
+  body {
+    background-color: var(--findly-bg);
+    background-image: var(--findly-bg-mesh);
+    background-attachment: fixed;
+    color: var(--findly-text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  html.dark body {
+    background-color: var(--findly-bg, #0B1220);
+    background-image: var(--findly-bg-mesh);
+    color: var(--findly-text, #F1F5F9);
+  }
+}
+
+/* ==========================================================================
+   LIQUID CHROME & METALLIC GLASS DESIGN SYSTEM (LIGHT + DARK)
+   ========================================================================== */
+
+.liquid-glass {
+  background: var(--findly-surface);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--findly-border);
+  box-shadow: var(--findly-shadow-card);
+  border-radius: var(--findly-card-radius);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.liquid-glass:hover {
+  border-color: var(--findly-border-strong);
+  box-shadow: var(--findly-shadow-card), var(--findly-shadow-glow);
+}
+
+html.dark .liquid-glass {
+  background: var(--findly-surface);
+  border-color: var(--findly-border);
+  box-shadow: var(--findly-shadow-card);
+  color: var(--findly-text);
+}
+
+.liquid-glass-elevated {
+  background: var(--findly-surface-elevated);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1.5px solid var(--findly-border);
+  box-shadow: var(--findly-shadow-card), var(--findly-shadow-glow);
+  border-radius: var(--findly-card-radius);
+}
+
+html.dark .liquid-glass-elevated {
+  background: var(--findly-surface-elevated);
+  border-color: var(--findly-border);
+  box-shadow: var(--findly-shadow-card), var(--findly-shadow-glow);
+  color: var(--findly-text);
+}
+
+.liquid-glass-nav {
+  background: var(--findly-nav-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid var(--findly-border);
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.7),
+    0 -10px 36px -4px rgba(41, 59, 89, 0.08),
+    var(--findly-shadow-glow);
+}
+
+html.dark .liquid-glass-nav {
+  background: var(--findly-nav-bg);
+  border-color: var(--findly-border);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08),
+    0 -12px 38px rgba(0, 0, 0, 0.52),
+    var(--findly-shadow-glow);
+}
+
+.liquid-glass-topbar {
+  background: var(--findly-topbar-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--findly-border-strong);
+  box-shadow:
+    0 8px 28px -8px rgba(41, 59, 89, 0.1),
+    0 2px 12px -2px var(--findly-accent-soft);
+  padding-top: env(safe-area-inset-top);
+}
+
+html.dark .liquid-glass-topbar {
+  background: var(--findly-topbar-bg);
+  border-bottom-color: var(--findly-border);
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-glass-chrome {
+  background: var(--findly-chrome-gradient);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.25),
+    0 10px 26px -4px rgba(15, 23, 42, 0.32);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
+  color: var(--findly-chrome-text);
+}
+
+.liquid-glass-chrome:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 2px 3px 0 rgba(255, 255, 255, 0.6),
+    var(--findly-shadow-glow);
+}
+
+.liquid-glass-ice {
+  background: var(--findly-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--findly-border);
+  box-shadow: var(--findly-shadow-card);
+  border-radius: var(--findly-card-radius);
+}
+
+html.dark .liquid-glass-ice {
+  background: var(--findly-surface);
+  border-color: var(--findly-border);
+  color: var(--findly-text);
+}
+
+/* Global Theme Shell & Semantic Utilities */
+.findly-theme-shell {
+  background-color: transparent;
+  color: var(--findly-text);
+}
+
+.findly-theme-primary-btn {
+  background-color: var(--findly-btn-bg);
+  color: var(--findly-btn-text);
+  border: 1px solid var(--findly-border-strong);
+  box-shadow: 0 8px 22px -4px var(--findly-accent-soft);
+}
+
+.findly-theme-primary-btn:hover {
+  background-color: var(--findly-btn-bg-hover);
+}
+
+.findly-theme-accent-chip {
+  background-color: var(--findly-accent-soft);
+  color: var(--findly-primary-readable);
+  border: 1px solid var(--findly-border-strong);
+}
+
+/* Card Style Personalisation */
+body[data-card-style="minimal"] .liquid-glass,
+body[data-card-style="minimal"] .liquid-glass-elevated,
+body[data-card-style="minimal"] .liquid-glass-ice {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 1rem !important;
+  border-color: var(--findly-border-strong) !important;
+}
+
+body[data-card-style="minimal"] .water-shimmer::after {
+  opacity: 0.25;
+}
+
+body[data-card-style="rounded"] .liquid-glass,
+body[data-card-style="rounded"] .liquid-glass-elevated,
+body[data-card-style="rounded"] .liquid-glass-ice {
+  border-radius: 1.85rem !important;
+}
+
+/* Theme override for cards outside liquid-glass when non-default theme is active */
+body[data-theme]:not([data-theme="liquid-chrome"]):not([data-theme="arctic"]) section.rounded-3xl {
+  border-color: var(--findly-border-strong);
+}
+
+body[data-card-style="minimal"] section.rounded-3xl,
+body[data-card-style="minimal"] div.rounded-3xl {
+  border-radius: 1rem;
+}
+
+/* Navigation Bar Style Variants */
+body[data-nav-style="standard"] nav.findly-bottom-nav {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+body[data-nav-style="standard"] nav.findly-bottom-nav .findly-nav-container {
+  max-width: 100% !important;
+}
+
+body[data-nav-style="standard"] nav.findly-bottom-nav .findly-nav-pill {
+  border-radius: 1.25rem 1.25rem 0 0 !important;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom)) !important;
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+body[data-nav-style="compact"] nav.findly-bottom-nav .findly-nav-pill {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+}
+
+body[data-nav-style="compact"] nav.findly-bottom-nav .findly-nav-label {
+  display: none;
+}
+
+body[data-nav-style="compact"].findly-simple-nav nav.findly-bottom-nav .findly-nav-label {
+  display: inline !important;
+}
+
+/* ==========================================================================
+   INTERACTIVE BUTTON PHYSICS & LIGHTWEIGHT COMPOSITOR ANIMATIONS
+   Only transform & opacity are animated for smooth performance on Android phones
+   ========================================================================== */
+
+button,
+[role="button"],
+.findly-interactive {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not(:disabled),
+.findly-interactive:active {
+  transform: scale(0.965);
+}
+
+.findly-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.findly-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.findly-ripple:active::after {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Chrome shimmer */
+@keyframes chromeSheen {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  38%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.water-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.water-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 48%,
+    rgba(185, 181, 255, 0.25) 52%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: chromeSheen 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes chromeGlow {
+  0%, 100% {
+    box-shadow: 0 0 22px -2px rgba(131, 207, 255, 0.42);
+  }
+  50% {
+    box-shadow: 0 0 32px 2px rgba(185, 181, 255, 0.5);
+  }
+}
+
+.chrome-glow-pulse {
+  animation: chromeGlow 3.6s ease-in-out infinite;
+}
+
+/* Smooth page/section entrance */
+@keyframes findlyPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.findly-page-enter {
+  animation: findlyPageEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes findlySuccessPop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  60% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.findly-success-pop {
+  animation: findlySuccessPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Theme A: Medical Green — Gentle pulse on medication cross / heart */
+@keyframes medPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 0.9;
+  }
+}
+
+.findly-med-pulse {
+  animation: medPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes medDueRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.findly-med-due-ring {
+  animation: medDueRing 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Theme B: Electric Blue Smart Finder — Radar ring sweep */
+@keyframes radarSweep {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.findly-radar-ring {
+  animation: radarSweep 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.findly-radar-ring-delay {
+  animation: radarSweep 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s infinite;
+}
+
+/* Theme C: Violet Voice Assistant — Sound Wave Visualizer & Expanding Rings */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.findly-wave-bar {
+  transform-origin: center;
+  animation: voiceWave 0.9s ease-in-out infinite;
+}
+
+@keyframes violetExpand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.findly-violet-ring {
+  animation: violetExpand 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Theme D: Warm Amber Reminders — Gentle bell oscillation */
+@keyframes amberBellRing {
+  0%, 75%, 100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+  86% {
+    transform: rotate(-10deg);
+  }
+  92% {
+    transform: rotate(6deg);
+  }
+  96% {
+    transform: rotate(-4deg);
+  }
+}
+
+.findly-bell-ring {
+  transform-origin: top center;
+  animation: amberBellRing 3.6s ease-in-out infinite;
+}
+
+/* Theme F: Coral Feedback AI — Friendly warm breathing indicator */
+@keyframes coralBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.findly-coral-breathe {
+  animation: coralBreathe 3.2s ease-in-out infinite;
+}
+
+/* Theme G: Soft Teal Family — Gentle connecting flow */
+@keyframes tealFlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scaleX(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.02);
+  }
+}
+
+.findly-teal-connect {
+  animation: tealFlow 2.8s ease-in-out infinite;
+}
+
+/* Theme H: Metallic Badge Shine (Progress & Achievements) */
+@keyframes badgeShine {
+  0%, 72%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1.04);
+    opacity: 0.94;
+  }
+}
+
+.findly-badge-shine {
+  animation: badgeShine 4.2s ease-in-out infinite;
+}
+
+/* Subtle Animation Intensity — calm micro transitions */
+body[data-motion="subtle"] .water-shimmer::after {
+  animation-duration: 11s;
+  opacity: 0.45;
+}
+
+body[data-motion="subtle"] .findly-page-enter {
+  animation-duration: 0.14s;
+}
+
+body[data-motion="subtle"] .findly-med-pulse,
+body[data-motion="subtle"] .findly-badge-shine,
+body[data-motion="subtle"] .findly-coral-breathe {
+  animation-duration: 5s;
+}
+
+/* Expressive Animation Intensity — springy lift & brighter chrome sheen */
+body[data-motion="expressive"] .findly-interactive:hover,
+body[data-motion="expressive"] .liquid-glass:hover,
+body[data-motion="rich"] .findly-interactive:hover,
+body[data-motion="rich"] .liquid-glass:hover {
+  transform: translateY(-2.5px) scale(1.005);
+}
+
+body[data-motion="expressive"] .water-shimmer::after {
+  animation-duration: 4.2s;
+}
+
+body[data-motion="expressive"] .findly-page-enter {
+  animation-duration: 0.34s;
+}
+
+/* Reduced Motion Accessibility & "No animations" setting */
+@media (prefers-reduced-motion: reduce) {
+  .water-shimmer::after,
+  .chrome-glow-pulse,
+  .findly-med-pulse,
+  .findly-med-due-ring,
+  .findly-radar-ring,
+  .findly-radar-ring-delay,
+  .findly-wave-bar,
+  .findly-violet-ring,
+  .findly-bell-ring,
+  .findly-coral-breathe,
+  .findly-teal-connect,
+  .findly-badge-shine,
+  .findly-page-enter,
+  .findly-success-pop {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body[data-motion="none"] *,
+body.findly-reduced-motion * {
+  transition-duration: 0.01ms !important;
+}
+
+body[data-motion="none"] .water-shimmer::after,
+body[data-motion="none"] .chrome-glow-pulse,
+body[data-motion="none"] .findly-med-pulse,
+body[data-motion="none"] .findly-med-due-ring,
+body[data-motion="none"] .findly-radar-ring,
+body[data-motion="none"] .findly-radar-ring-delay,
+body[data-motion="none"] .findly-wave-bar,
+body[data-motion="none"] .findly-violet-ring,
+body[data-motion="none"] .findly-bell-ring,
+body[data-motion="none"] .findly-coral-breathe,
+body[data-motion="none"] .findly-teal-connect,
+body[data-motion="none"] .findly-badge-shine,
+body[data-motion="none"] .findly-page-enter,
+body[data-motion="none"] .findly-success-pop,
+body[data-motion="none"] .animate-pulse,
+body[data-motion="none"] .animate-bounce,
+body[data-motion="none"] .animate-ping,
+body[data-motion="none"] .animate-spin,
+body.findly-reduced-motion .water-shimmer::after,
+body.findly-reduced-motion .chrome-glow-pulse,
+body.findly-reduced-motion .findly-med-pulse,
+body.findly-reduced-motion .findly-med-due-ring,
+body.findly-reduced-motion .findly-radar-ring,
+body.findly-reduced-motion .findly-radar-ring-delay,
+body.findly-reduced-motion .findly-wave-bar,
+body.findly-reduced-motion .findly-violet-ring,
+body.findly-reduced-motion .findly-bell-ring,
+body.findly-reduced-motion .findly-coral-breathe,
+body.findly-reduced-motion .findly-teal-connect,
+body.findly-reduced-motion .findly-badge-shine,
+body.findly-reduced-motion .animate-pulse,
+body.findly-reduced-motion .animate-bounce,
+body.findly-reduced-motion .animate-ping,
+body.findly-reduced-motion .animate-spin {
+  animation: none !important;
+}
+
+/* Compact Density Mode */
+body.findly-compact main {
+  padding-top: 0.5rem;
+}
+
+body.findly-compact section {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+/* Clean mobile presentation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+/* Accessibility Mode: High Contrast */
+body.findly-high-contrast {
+  color: #0D1729;
+}
+
+html.dark body.findly-high-contrast {
+  color: #FFFFFF;
+}
+
+body.findly-high-contrast .liquid-glass,
+body.findly-high-contrast .liquid-glass-elevated,
+body.findly-high-contrast .liquid-glass-ice {
+  border-color: #1E293B !important;
+  border-width: 2px !important;
+}
+
+html.dark body.findly-high-contrast .liquid-glass,
+html.dark body.findly-high-contrast .liquid-glass-elevated,
+html.dark body.findly-high-contrast .liquid-glass-ice {
+  border-color: #E2E8F0 !important;
+}
+
+/* Accessibility Mode: Larger Touch Buttons */
+body.findly-large-buttons button,
+body.findly-large-buttons a {
+  min-height: 48px;
+}
+
+/* Accessibility Mode: Simple Navigation — always show clear bottom nav labels */
+body.findly-simple-nav nav .findly-nav-label {
+  display: inline !important;
+}

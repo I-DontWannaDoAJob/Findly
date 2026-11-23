@@ -1,0 +1,9 @@
+{
+  "name": "Findly — Your Little Memory World",
+  "description": "An ultra-glossy liquid-glass personal memory vault and belongings organizer for Dhairya, featuring live camera capture, belongings location tracking, smart search, and persistent storage.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

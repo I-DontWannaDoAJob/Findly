@@ -1,0 +1,12 @@
+{
+  "reports": [],
+  "approvedImprovements": [
+    {
+      "id": "imp-default-text",
+      "title": "Quick Larger Text Support",
+      "message": "You can increase text size or turn on high contrast anytime inside Help Us Improve Findly or Settings.",
+      "actionType": "INCREASE_TEXT_SIZE",
+      "approvedAt": "2026-11-16T04:25:46.772Z"
+    }
+  ]
+}
