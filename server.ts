@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import {
@@ -22,7 +23,7 @@ import {
   getAdminDashboardSummary,
   getApprovedImprovements,
   addApprovedImprovement,
-  ServerFeedbackStatus,
+  type ServerFeedbackStatus,
 } from './server/feedbackStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -30,7 +31,8 @@ const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
-  const PORT = Number(process.env.PORT || 3000);
+  const parsedPort = Number.parseInt(String(process.env.PORT ?? '').trim(), 10);
+  const PORT = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 3000;
   const ADMIN_PIN = process.env.FINDLY_ADMIN_PIN || '2026';
 
   app.use(express.json({ limit: '6mb' }));
@@ -439,12 +441,35 @@ async function startServer() {
     res.json({ ok: true, improvement: created });
   });
 
-  if (process.env.NODE_ENV === 'production') {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
+  const distDir = path.resolve(__dirname, 'dist');
+  const distIndexPath = path.join(distDir, 'index.html');
+  const isRunningUnderTsx = process.execArgv.some((arg) => arg.includes('tsx'));
+  const isExplicitDev = process.env.NODE_ENV === 'development';
+  const hasDistBuild = fs.existsSync(distIndexPath);
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    (!isExplicitDev && !isRunningUnderTsx && hasDistBuild);
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API route not found.' });
+  });
+
+  if (isProduction) {
+    if (hasDistBuild) {
+      app.use(express.static(distDir));
+      app.get('*', (_req, res) => {
+        res.sendFile(distIndexPath);
+      });
+    } else {
+      console.error(
+        `[Findly] Production build not found at ${distIndexPath}. Run "npm run build" before starting in production.`
+      );
+      app.get('*', (_req, res) => {
+        res
+          .status(503)
+          .send('Findly production bundle is missing. Please run "npm run build" before starting the server.');
+      });
+    }
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -454,9 +479,27 @@ async function startServer() {
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Findly server running on http://0.0.0.0:${PORT}`);
+  const httpServer = app.listen(PORT, '0.0.0.0', () => {
+    console.log(
+      `Findly server listening on http://0.0.0.0:${PORT} (mode=${isProduction ? 'production' : 'development'})`
+    );
   });
+
+  httpServer.on('error', (err) => {
+    console.error(`Failed to bind Findly server on 0.0.0.0:${PORT}:`, err);
+    process.exit(1);
+  });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}; shutting down Findly server gracefully.`);
+    httpServer.close(() => {
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
 }
 
 startServer().catch((err) => {
